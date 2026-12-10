@@ -100,6 +100,17 @@ function updateClock() {
     MayaNumerals.render(document.getElementById('d-m'), now.getMinutes());
     MayaNumerals.render(document.getElementById('d-s'), now.getSeconds());
 
+    const timeText = now.toLocaleTimeString('es-MX', {
+        hour: '2-digit', minute: '2-digit', hour12: false
+    });
+    const weekday = now.toLocaleDateString('es-MX', { weekday: 'short' })
+        .replace('.', '').toUpperCase();
+    const month = now.toLocaleDateString('es-MX', { month: 'short' })
+        .replace('.', '').toUpperCase();
+    const year = String(now.getFullYear()).slice(-2);
+    document.getElementById('footer-time').textContent = timeText;
+    document.getElementById('footer-date').textContent = `${weekday}/${month}/${year}`;
+
     // // ── Cuenta Larga ──
     // const epoch = new Date(-3113, 8, 6);
     // const days  = Math.floor((now - epoch) / 86400000);
