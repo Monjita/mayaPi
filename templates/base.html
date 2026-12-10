@@ -57,15 +57,15 @@
             <li>
                 <a href="{{ url_for('index') }}"
                    class="{% if request.endpoint == 'index' %}active{% endif %}">
-                    <i class="fa-solid fa-clock"></i> Reloj
+                    <i class="fa-solid fa-clock"></i> Reloj de numero mayas
                 </a>
             </li>
-            <li>
+            <!-- <li>
                 <a href="{{ url_for('config') }}"
                    class="{% if request.endpoint == 'config' %}active{% endif %}">
                     <i class="fa-solid fa-sliders"></i> Config
                 </a>
-            </li>
+            </li> -->
         </ul>
 
         <div class="navbar__actions">
@@ -80,6 +80,8 @@
     <main class="main">
         {% block content %}{% endblock %}
     </main>
+
+    {% include 'partials/footer.html' %}
 
     <!-- Scripts -->
     {% block scripts %}{% endblock %}

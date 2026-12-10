@@ -40,6 +40,7 @@ const MayaNumerals = (() => {
     el.className = 'mg__glyph';
 
     if (n === 0) {
+      el.classList.add('mg__glyph--zero');
       const zero = document.createElement('div');
       zero.className = 'mg__zero';
       zero.innerHTML = `
@@ -97,8 +98,8 @@ const MayaNumerals = (() => {
     return el;
   }
 
-  // Construye el contenedor completo para un valor 0–59
-  // Sistema posicional: upper = floor(value/20), lower = value % 20
+  // Construye el contenedor completo para un valor 0–59.
+  // Cada posición tiene su propia zona: ×20 arriba y 0–19 abajo.
   function buildGlyph(value) {
     const n = Math.max(0, Math.min(59, Math.floor(value)));
     const upper = Math.floor(n / 20); // 0, 1 o 2
@@ -107,26 +108,16 @@ const MayaNumerals = (() => {
     const wrapper = document.createElement('div');
     wrapper.className = 'mg';
 
-    if (upper === 0) {
-      // Solo 1 glifo
-      wrapper.appendChild(buildSingle(lower));
-    } else {
-      // 2 glifos apilados: upper arriba, lower abajo
-      // separados por una línea divisoria
-      const top = buildSingle(upper);
-      top.classList.add('mg__glyph--top');
+    const topSection = document.createElement('div');
+    topSection.className = 'mg__section mg__section--twenties';
+    if (upper > 0) topSection.appendChild(buildSingle(upper));
 
-      const divider = document.createElement('div');
-      divider.className = 'mg__divider';
+    const lowerSection = document.createElement('div');
+    lowerSection.className = 'mg__section mg__section--units';
+    lowerSection.appendChild(buildSingle(lower));
 
-      const bot = buildSingle(lower);
-      bot.classList.add('mg__glyph--bot');
-
-      wrapper.classList.add('mg--stacked');
-      wrapper.appendChild(top);
-      // wrapper.appendChild(divider);
-      wrapper.appendChild(bot);
-    }
+    wrapper.appendChild(topSection);
+    wrapper.appendChild(lowerSection);
 
     return wrapper;
   }

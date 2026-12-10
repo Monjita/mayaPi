@@ -12,6 +12,26 @@
   gap: 0;
 }
 
+/* Posiciones separadas: la zona superior no cambia de altura aunque no haya ×20. */
+.mg__section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mg__section--twenties {
+  height: 40px;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(46, 204, 143, 0.18);
+  margin-bottom: 10px;
+}
+
+.mg__section--units {
+  min-height: 90px;
+  align-items: center;
+}
+
 /* ── Glifo individual (0–19) ────────────────────────────────── */
 .mg__glyph {
   display: flex;
@@ -21,6 +41,15 @@
   gap: 5px;           /* separación entre puntos y barras */
   padding: 6px 4px;
   min-width: 44px;
+}
+
+.mg__section--twenties .mg__glyph {
+  min-width: 44px;
+  padding: 0 4px;
+}
+
+.mg__section--units .mg__glyph {
+  min-height: 90px;
 }
 
 /* ── Fila de puntos ─────────────────────────────────────────── */
@@ -35,8 +64,8 @@
 /* ── Punto ──────────────────────────────────────────────────── */
 .mg__dot {
   display: block;
-  width: 9px;
-  height: 9px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--accent-jade, #2ecc8f);
   box-shadow:
@@ -48,8 +77,8 @@
 
 /* ── Barra ──────────────────────────────────────────────────── */
 .mg__bar {
-  width: 53px;
-  height: 6px;
+  width: 76px;
+  height: 10px;
   border-radius: 3px;
   background: var(--accent-jade, #2ecc8f);
   box-shadow:
@@ -57,6 +86,15 @@
     0 0 10px rgba(46, 204, 143, 0.3);
   /* margen entre barras consecutivas */
   margin-bottom: 4px;
+}
+
+/* Las barras se dibujan desde la última fila hacia arriba. */
+.mg__section--units .mg__glyph {
+  justify-content: flex-end;
+}
+
+.mg__section--units .mg__glyph--zero {
+  justify-content: center;
 }
 
 .mg__bar:last-child {
@@ -72,8 +110,8 @@
 }
 
 .mg__zero-svg {
-  width: 60px;
-  height: 35px;
+  width: 82px;
+  height: 50px;
   color: var(--accent-jade, #2ecc8f);
   filter:
     drop-shadow(0 0 3px rgba(46, 204, 143, 0.9))
@@ -146,8 +184,9 @@
 
 /* Caja contenedora del glifo */
 .maya-digit__box {
-  width: 80px;
-  min-height: 110px;
+  width: 104px;
+  min-height: 170px;
+  padding: 12px;
   background: var(--bg-elevated, #181d22);
   border: 1px solid rgba(46, 204, 143, 0.25);
   border-radius: 6px;
@@ -162,6 +201,11 @@
   overflow: hidden;
 }
 
+/* El contenido se divide internamente en ×20 y 0–19. */
+.maya-digit__box--separated {
+  align-items: stretch;
+}
+
 .maya-digit__box::after {
   content: '';
   position: absolute;
@@ -172,11 +216,43 @@
 
 /* Label debajo de cada columna */
 .maya-digit__label {
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted, #4a5260);
   font-family: var(--font-body, sans-serif);
+}
+
+@media (max-width: 520px) {
+  .main {
+    padding: 0.25rem 0.5rem 0;
+  }
+
+  .card {
+    padding: 0.5rem;
+  }
+
+  .maya-clock {
+    padding: 0.5rem 0;
+  }
+
+  .maya-clock__digits {
+    gap: 5px;
+  }
+
+  .maya-clock__sep {
+    margin: 0 2px 18px;
+  }
+
+  .maya-digit__box {
+    width: 104px;
+    min-height: 170px;
+  }
+
+  .maya-digit__label {
+    font-size: 0.7rem;
+    color: var(--text-secondary, #8a9099);
+  }
 }
 
 /* Separador · entre H M S */
