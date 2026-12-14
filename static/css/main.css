@@ -40,7 +40,14 @@
 /* ── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 16px; scroll-behavior: smooth; }
+html {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-base);
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
 
 /* body {
   background-color: var(--bg-base);
@@ -73,7 +80,13 @@ html { font-size: 16px; scroll-behavior: smooth; }
   font-family: var(--font-body);
   font-weight: 400;
   line-height: 1.6;
-  min-height: 100vh;
+  width: min(100vw, 480px);
+  height: min(100vh, 320px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+  overflow: hidden;
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(46,204,143,0.07) 0%, transparent 60%);
 }
@@ -88,6 +101,7 @@ html { font-size: 16px; scroll-behavior: smooth; }
   position: sticky;
   top: 0;
   z-index: 100;
+  flex: 0 0 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -177,6 +191,8 @@ html { font-size: 16px; scroll-behavior: smooth; }
 
 /* ── Layout principal ───────────────────────────────────────── */
 .main {
+  flex: 1;
+  min-height: 0;
   max-width: 1100px;
   width: 100%;
   margin: 0 auto;
@@ -184,6 +200,7 @@ html { font-size: 16px; scroll-behavior: smooth; }
 }
 
 .site-footer {
+  flex: 0 0 auto;
   width: 100%;
   padding: 0.35rem 1rem 0.5rem;
   display: flex;
@@ -212,12 +229,7 @@ html { font-size: 16px; scroll-behavior: smooth; }
   text-transform: uppercase;
 }
 
-@media (max-width: 520px) {
-  /* Compensación para el borde físico/scrollbar de la pantalla 480×320. */
-  body {
-    padding-right: 20px;
-  }
-
+@container (max-width: 520px) {
   .site-footer {
     padding: 0.1rem 0.5rem 0.2rem;
     font-size: 0.68rem;
@@ -527,7 +539,7 @@ textarea:focus {
 .card:nth-child(4) { animation-delay: 0.20s; }
 
 /* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .navbar { padding: 0 1rem; }
   /* .navbar__nav { display: none; } */
   .main { padding: 1.5rem 1rem; }
