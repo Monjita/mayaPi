@@ -209,3 +209,24 @@ __marimo__/
 /mayaenv
 mayaenv/pyvenv.cfg
 mayaenv/pyvenv.cfg
+
+
+# Python virtual environments
+mayaenv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.vscode/
